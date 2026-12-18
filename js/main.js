@@ -138,6 +138,13 @@ class ElectromagneticLabApp {
         const sidebar = document.getElementById('sidebar');
         const app = document.getElementById('app');
 
+        // Start with the sidebar hidden on narrow screens
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            this.sidebarCollapsed = true;
+            sidebar.classList.add('collapsed');
+            app.classList.add('sidebar-collapsed');
+        }
+
         sidebarToggle.addEventListener('click', () => {
             this.sidebarCollapsed = !this.sidebarCollapsed;
             sidebar.classList.toggle('collapsed', this.sidebarCollapsed);
@@ -152,6 +159,9 @@ class ElectromagneticLabApp {
         // Module navigation
         const moduleItems = document.querySelectorAll('.module-item');
         moduleItems.forEach(item => {
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') item.click();
+            });
             item.addEventListener('click', () => {
                 const moduleName = item.dataset.module;
                 this.loadModule(moduleName);

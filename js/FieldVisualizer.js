@@ -16,27 +16,27 @@ export class FieldVisualizer {
 
         // Theme colors
         this.colors = {
-            fieldLine: 0x00d4aa,
-            arrow: 0x00ffcc,
-            opposingArrow: 0xff6b6b,
-            fluxLine: 0x00d4aa
+            fieldLine: 0xcdbf9f,
+            arrow: 0xf2e8d2,
+            opposingArrow: 0xe5484d,
+            fluxLine: 0xcdbf9f
         };
     }
 
     setTheme(theme) {
         if (theme === 'light') {
             this.colors = {
-                fieldLine: 0x00d4aa, // Keep mint green
-                arrow: 0x00ffcc,     // Keep mint green
+                fieldLine: 0xcdbf9f,
+                arrow: 0xf2e8d2,
                 opposingArrow: 0xd93636,
                 fluxLine: 0x006655
             };
         } else {
             this.colors = {
-                fieldLine: 0x00d4aa,
-                arrow: 0x00ffcc,
-                opposingArrow: 0xff6b6b,
-                fluxLine: 0x00d4aa
+                fieldLine: 0xcdbf9f,
+                arrow: 0xf2e8d2,
+                opposingArrow: 0xe5484d,
+                fluxLine: 0xcdbf9f
             };
         }
         // Force update of existing visuals if needed

@@ -9,7 +9,7 @@ export class SolenoidModule {
         this.app = app;
         this.name = 'solenoid';
         this.title = 'Solenoid';
-        this.description = 'Visualize current flow and magnetic field. Use right-hand rule: fingers=current, thumb=North pole';
+        this.description = 'Curl your right hand with the current, and your thumb points to the north pole';
 
         this.solenoid = null;
         this.currentParticles = [];
@@ -70,46 +70,27 @@ export class SolenoidModule {
         // Create label
         const label = document.createElement('div');
         label.className = 'option-label';
-        label.textContent = 'Show Flow:';
-        label.style.cssText = 'font-size: 0.75rem; color: #a0c4bc; margin-bottom: 0.5rem;';
+        label.textContent = 'Show flow';
         optionsContainer.appendChild(label);
 
         // Create button group
         const buttonGroup = document.createElement('div');
         buttonGroup.className = 'button-group';
-        buttonGroup.style.cssText = 'display: flex; gap: 0.5rem;';
 
         const modes = [
-            { id: 'current', label: 'Current (I)', color: '#f39c12' },
-            { id: 'electron', label: 'Electrons (e⁻)', color: '#3498db' },
-            { id: 'both', label: 'Both', color: '#00d4aa' }
+            { id: 'current', label: 'Current (I)' },
+            { id: 'electron', label: 'Electrons (e⁻)' },
+            { id: 'both', label: 'Both' }
         ];
 
         modes.forEach(mode => {
             const btn = document.createElement('button');
             btn.className = 'option-btn' + (this.displayMode === mode.id ? ' active' : '');
             btn.textContent = mode.label;
-            btn.style.cssText = `
-                padding: 0.5rem 0.75rem;
-                background: ${this.displayMode === mode.id ? 'var(--primary)' : 'var(--surface-light)'};
-                border: 1px solid ${this.displayMode === mode.id ? 'var(--secondary)' : 'var(--border)'};
-                border-radius: 6px;
-                color: var(--text-primary);
-                font-size: 0.75rem;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            `;
 
             btn.addEventListener('click', () => {
                 this.displayMode = mode.id;
-                // Update button states
-                buttonGroup.querySelectorAll('.option-btn').forEach(b => {
-                    b.style.background = 'var(--surface-light)';
-                    b.style.borderColor = 'var(--border)';
-                    b.classList.remove('active');
-                });
-                btn.style.background = 'var(--primary)';
-                btn.style.borderColor = 'var(--secondary)';
+                buttonGroup.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
                 this.updateVisualization();

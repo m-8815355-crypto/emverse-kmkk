@@ -7,7 +7,7 @@ export class BarMagnetModule {
     constructor(app) {
         this.app = app;
         this.name = 'barMagnet';
-        this.title = 'Bar Magnet & Compass';
+        this.title = 'Bar magnet & compass';
         this.description = 'Drag the magnet to see how compasses respond to magnetic fields';
 
         this.magnet = null;
@@ -42,7 +42,7 @@ export class BarMagnetModule {
         // Create sliders
         this.app.sliders.createSlider({
             id: 'magnet-strength',
-            label: 'Magnet Strength',
+            label: 'Magnet strength',
             min: 0.1,
             max: 2,
             value: 1,
@@ -56,7 +56,7 @@ export class BarMagnetModule {
 
         this.app.sliders.createSlider({
             id: 'magnet-rotation',
-            label: 'Magnet Rotation',
+            label: 'Magnet rotation',
             min: 0,
             max: 360,
             value: 0,

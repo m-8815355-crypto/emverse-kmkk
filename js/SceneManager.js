@@ -56,7 +56,7 @@ export class SceneManager {
 
     setupLighting() {
         // Ambient light for base illumination
-        const ambientLight = new THREE.AmbientLight(0x4a7c6f, 0.6);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
         this.scene.add(ambientLight);
 
         // Main directional light
@@ -74,19 +74,19 @@ export class SceneManager {
         this.scene.add(mainLight);
 
         // Fill light
-        const fillLight = new THREE.DirectionalLight(0x00d4aa, 0.3);
+        const fillLight = new THREE.DirectionalLight(0xffe2c4, 0.3);
         fillLight.position.set(-5, 3, -5);
         this.scene.add(fillLight);
 
         // Rim light for dramatic effect
-        const rimLight = new THREE.DirectionalLight(0x00ffcc, 0.2);
+        const rimLight = new THREE.DirectionalLight(0xc8d4e0, 0.2);
         rimLight.position.set(0, -5, 0);
         this.scene.add(rimLight);
     }
 
     setupGrid() {
-        // Grid helper: accent (0x2f2fe4) and primary (0x162e93)
-        this.gridHelper = new THREE.GridHelper(20, 40, 0x2f2fe4, 0x162e93);
+        // Grid helper: graphite steps
+        this.gridHelper = new THREE.GridHelper(20, 40, 0x4a4a52, 0x2a2a30);
         this.gridHelper.material.opacity = 0.3;
         this.gridHelper.material.transparent = true;
         this.gridHelper.visible = true; // Make grid visible by default
@@ -108,8 +108,8 @@ export class SceneManager {
         const bgGeometry = new THREE.SphereGeometry(100, 32, 32);
         this.bgMaterial = new THREE.ShaderMaterial({
             uniforms: {
-                topColor: { value: new THREE.Color(0x1a1953) },
-                bottomColor: { value: new THREE.Color(0x080616) }
+                topColor: { value: new THREE.Color(0x1c1c1f) },
+                bottomColor: { value: new THREE.Color(0x0e0e10) }
             },
             vertexShader: `
                 varying vec3 vWorldPosition;
@@ -152,13 +152,13 @@ export class SceneManager {
             this.ground.material.opacity = 0.08;
 
         } else {
-            // Dark mode: Color Hunt Palette
-            this.bgMaterial.uniforms.topColor.value.setHex(0x1a1953);
-            this.bgMaterial.uniforms.bottomColor.value.setHex(0x080616);
+            // Dark mode: graphite
+            this.bgMaterial.uniforms.topColor.value.setHex(0x1c1c1f);
+            this.bgMaterial.uniforms.bottomColor.value.setHex(0x0e0e10);
 
-            // Grid: Bright blue to dark blue
+            // Grid: graphite steps
             this.scene.remove(this.gridHelper);
-            this.gridHelper = new THREE.GridHelper(20, 40, 0x2f2fe4, 0x162e93);
+            this.gridHelper = new THREE.GridHelper(20, 40, 0x4a4a52, 0x2a2a30);
             this.gridHelper.material.opacity = 0.25;
             this.gridHelper.material.transparent = true;
             this.gridHelper.visible = this.currentGridVisible !== undefined ? this.currentGridVisible : false;
